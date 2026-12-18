@@ -4,9 +4,12 @@ const path = require('path');
 const c = require('./content');
 
 const docs = path.join(__dirname, '..', 'docs');
+const stamp = Date.now().toString(36);
 const write = (rel, text) => {
   const f = path.join(docs, rel);
   fs.mkdirSync(path.dirname(f), { recursive: true });
+  // stamp the shared files so browsers never show a page with last push's script or styles
+  if (rel.endsWith('.html')) text = text.replace(/(shared\.(?:css|js))"/g, `$1?v=${stamp}"`);
   fs.writeFileSync(f, text);
   console.log('wrote', rel, text.length);
 };
