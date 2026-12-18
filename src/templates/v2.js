@@ -48,7 +48,7 @@ ${p.header()}
   </div>
 </section>
 
-<section class="fx-sec fx-tx" style="background:var(--fx-yellow)">
+<section class="fx-sec fx-tint">
   <div class="fx-w fx-get-grid">
     <div>
       <h2>What you get</h2>
