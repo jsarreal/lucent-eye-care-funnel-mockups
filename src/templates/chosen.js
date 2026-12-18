@@ -153,7 +153,7 @@ const booking = () => `${top('Reserve your Dry Eye Assessment')}
   <div class="fx-w fx-book-grid">
     <div class="fx-termsbox">
       <h2>Your reservation</h2>
-      <p class="fx-fee"><strong>$175</strong> reservation fee <span class="fx-temp">Amount to confirm</span></p>
+      <p class="fx-fee"><strong>$[fee]</strong> reservation fee <span class="fx-temp">Amount to add</span></p>
       <ul class="fx-ticks">
         <li>The fee equals our adult eye exam fee and is credited toward any package you choose.</li>
         <li>Reschedule at no charge with 48 hours' notice.</li>
