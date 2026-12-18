@@ -18,6 +18,13 @@ const variations = [
 ];
 variations.forEach(([n]) => write(`variation-${n}/index.html`, require(`./templates/v${n}`)()));
 
+const ch = require('./templates/chosen');
+const fix = (html, depth) => depth === 1
+  ? html.replace(/@@\//g, '')
+  : html.replace(/(src|href)="\.\.\//g, '$1="../../').replace(/@@\//g, '../');
+write('chosen/index.html', fix(ch.landing(), 1));
+['results', 'booking', 'preparation'].forEach((k) => write(`chosen/${k}/index.html`, fix(ch[k](), 2)));
+
 ['shared.css', 'shared.js'].forEach((f) => write(f, fs.readFileSync(path.join(__dirname, f), 'utf8')));
 write('.nojekyll', '');
 write('robots.txt', 'User-agent: *\nDisallow: /\n');
@@ -57,8 +64,14 @@ write('index.html', page('Dry Eye Check: three drafts | Lucent Family Eye Care',
 <p class="muted">Working drafts of the first page of the funnel, for review. Same facts and the same check in each; the design differs. The quiz questions and results are temporary until Dr. Yee writes hers.</p>
 ${variations.map(([n, name, d]) => `<a class="card" href="variation-${n}/"><strong>Variation ${n}: ${name}</strong>${d}</a>`).join('\n')}
 <a class="card" href="brand-board/"><strong>Brand board</strong>Colours, type, logo, photos and the copy rules these drafts follow.</a>
+<h2>The chosen design: the full funnel</h2>
+<p class="muted">Variation 1 was chosen on 18-Dec. These four pages carry it through the whole funnel. Take the check on the first page to move through them.</p>
+<a class="card" href="chosen/"><strong>1. Dry Eye Check</strong>The landing page. Finishing the check opens your result.</a>
+<a class="card" href="chosen/results/#assess"><strong>2. Your Results</strong>Four versions, switchable from the grey bar at the bottom of the page.</a>
+<a class="card" href="chosen/booking/"><strong>3. Assessment booking</strong>Reservation terms with a checkbox, then the calendar.</a>
+<a class="card" href="chosen/preparation/"><strong>4. Preparation</strong>What to expect and how to prepare.</a>
 <h2>Still to come</h2>
-<ul><li>Your Results page, the Assessment booking page and the Preparation page, built in the design that is chosen.</li><li>Dr. Yee's own questions, results and video.</li><li>Real reviews, only if her college allows them in advertising.</li></ul>
+<ul><li>Dr. Yee's own questions, results and video.</li><li>Real reviews, only if her college allows them in advertising.</li></ul>
 `));
 
 const sw = [['#E3C64C', 'Lucent gold', 'Buttons only'], ['#CA9D2F', 'Deep gold', 'Button hover, stars'], ['#15171E', 'Charcoal', 'Text, dark bands'], ['#FAFAF8', 'Warm white', 'Page ground'], ['#FBF3D5', 'Light yellow', 'Tinted sections'], ['#F1F2F4', 'Light grey', 'Quiet sections']];

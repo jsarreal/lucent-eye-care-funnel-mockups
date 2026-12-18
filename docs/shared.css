@@ -167,6 +167,33 @@ a{color:inherit}
 .fx-loc-photo img{width:100%;height:100%;object-fit:cover}
 .fx-loc-copy address{font-style:normal;margin:16px 0 20px;font-size:18px}
 
+/* chosen design: results, booking, preparation */
+.fx-narrow{max-width:820px}
+.fx-res-hero{padding:56px 0 80px}
+.fx-res-hero h1{font-size:clamp(32px,4vw,52px)}
+.fx-rp .fx-res-sum{margin-top:18px}
+.fx-spc-light li{border-top:2px solid var(--fx-ink)}
+.fx-spc-light li::before{color:var(--fx-ink)}
+.fx-spc-light p{color:var(--fx-muted)}
+.fx-plan{background:var(--fx-white);border:1px solid var(--fx-line-g);border-radius:var(--r);padding:32px;margin-top:48px;max-width:820px}
+.fx-plan p:last-child{color:var(--fx-muted);margin-top:10px}
+.fx-kit-page{margin:0;padding:0;border:0}
+.fx-kit-page .fx-kit-row{margin:28px 0 18px}
+.fx-dark .fx-kit-page>p,.fx-dark .fx-kit-consent{color:var(--fx-muted-d)}
+.fx-dark .fx-kit-err{color:#FFB4A8!important}
+.fx-dark .fx-kit-ok{color:var(--fx-ink)}
+.fx-preview{font-size:13px;color:var(--fx-muted);text-align:center;padding:16px 24px;background:var(--fx-grey);border-top:1px dashed var(--fx-muted)}
+.fx-book-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,640px);gap:56px;align-items:start}
+.fx-fee{font-size:17px;margin:18px 0 6px}.fx-fee strong{font-size:34px;font-weight:800;letter-spacing:-.02em;margin-right:6px}
+.fx-termsbox .fx-ticks{font-weight:400}
+.fx-agree{display:flex;gap:12px;align-items:flex-start;margin-top:26px;padding:16px;border:2px solid var(--fx-ink);border-radius:var(--r);font-weight:600;cursor:pointer}
+.fx-agree input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--fx-ink)}
+.fx-cal{min-width:0;border:1px solid var(--fx-line-g);border-radius:16px;background:var(--fx-white)}
+.fx-cal *{min-width:0}
+.fx-cal-lock,.fx-cal-ph{min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;gap:10px}
+.fx-cal-lock{background:var(--fx-grey);border-radius:16px;color:var(--fx-muted)}
+.fx-ticks-lg{font-size:18px;gap:14px;margin-top:28px}
+
 /* ---------- Variation 2: conversion-led, textured ---------- */
 .fx-v2{background:var(--fx-yellow)}
 .fx-v2 .fx-head{padding:16px 0}
@@ -293,6 +320,7 @@ a{color:inherit}
 
 /* ---------- phones ---------- */
 @media (max-width:900px){
+  .fx-book-grid{grid-template-columns:minmax(0,1fr);gap:36px}
   .fx-hero1-grid,.fx-prob-grid,.fx-check-grid,.fx-meet-grid,.fx-loc-grid,.fx-hero2-grid,.fx-get-grid,.fx-hero3-grid,.fx-lp{grid-template-columns:minmax(0,1fr);gap:36px}
   .fx-hero1-copy{padding:8px 0 0}
   .fx-hero1-photo,.fx-prob-photo{min-height:0;aspect-ratio:4/3}

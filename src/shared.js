@@ -19,6 +19,30 @@
     all('.fx-hl').forEach(function (m) { ho.observe(m); });
   }
 
+  function resultOf(a) {
+    if ((a.urgent || [])[0] === 'yes') return 'urgent';
+    var w = (a.where || [])[0];
+    if (w !== 'van' && w !== 'metro') return 'homeAway';
+    return (a.start || [])[0] === 'home' ? 'homeLocal' : 'assess';
+  }
+  function kitForm(kit, ok, err, note) {
+    kit.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = kit.elements.first_name.value.trim(), email = kit.elements.email.value.trim();
+      if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.hidden = false; return; }
+      err.hidden = true;
+      try { sessionStorage.setItem('fxLead', JSON.stringify({ first_name: name, email: email, note: note() })); } catch (x) {}
+      kit.hidden = true; ok.hidden = false;
+    });
+  }
+  d.addEventListener('click', function (e) {
+    var a = e.target;
+    if (a.hasAttribute && a.hasAttribute('data-draft') && !a.closest('[data-quiz]')) {
+      e.preventDefault();
+      var n = a.parentNode.nextElementSibling; if (n) n.hidden = false;
+    }
+  });
+
   /* quiz */
   all('[data-quiz]').forEach(function (q) { initQuiz(q); });
   function initQuiz(box) {
@@ -47,14 +71,12 @@
       next.textContent = n === qs.length - 1 ? 'See my result' : 'Next';
       if (focus) { var f = qs[n].querySelector('input'); if (f) f.focus({ preventScroll: true }); }
     }
-    function result() {
-      var a = answers();
-      if (a.urgent[0] === 'yes') return 'urgent';
-      if (a.where[0] !== 'van' && a.where[0] !== 'metro') return 'homeAway';
-      return a.start[0] === 'home' ? 'homeLocal' : 'assess';
-    }
+    function result() { return resultOf(answers()); }
     function finish(focus) {
       done = true;
+      var go = box.getAttribute('data-results');
+      if (go && focus) { save(); try { sessionStorage.setItem(key + ':sum', labels(qs[0]).join(', ').toLowerCase()); } catch (e) {} location.href = go; return; }
+      if (go) { done = false; show(0, false); return; }
       var r = result(), el = null;
       all('.fx-res', out).forEach(function (x) { x.hidden = x.getAttribute('data-res') !== r; if (!x.hidden) el = x; });
       var s = labels(qs[0]);
@@ -128,6 +150,33 @@
       if (st.done) finish(false); else show(Math.min(st.i || 0, qs.length - 1), false);
     } else { show(0, false); }
     box.fxSync = function () { if (!done) { next.disabled = !vals(qs[i]).length; } save(); };
+  }
+
+  /* results page: show the block that matches the saved answers (or the #preview hash in drafts) */
+  var rp = d.querySelector('[data-results]:not([data-quiz])');
+  if (rp) {
+    var rkey = 'fxq:' + rp.getAttribute('data-key');
+    var paintRes = function () {
+      var st = null, r = 'none', h = location.hash.slice(1);
+      try { st = JSON.parse(sessionStorage.getItem(rkey) || 'null'); } catch (e) {}
+      if (st && st.done && st.a) r = resultOf(st.a);
+      if (['assess', 'homeLocal', 'homeAway', 'urgent'].indexOf(h) > -1) r = h;
+      all('.fx-rp', rp).forEach(function (x) { x.hidden = x.getAttribute('data-res') !== r; });
+      all('[data-only]', rp).forEach(function (x) { x.hidden = x.getAttribute('data-only').split(' ').indexOf(r) < 0; });
+      all('[data-not]', rp).forEach(function (x) { x.hidden = x.getAttribute('data-not') === r; });
+      var sum = ''; try { sum = sessionStorage.getItem(rkey + ':sum') || ''; } catch (e) {}
+      all('.fx-res-sum', rp).forEach(function (x) { x.textContent = sum ? 'You told us you notice: ' + sum + '.' : ''; });
+      return r;
+    };
+    var cur = paintRes();
+    addEventListener('hashchange', function () { cur = paintRes(); scrollTo(0, 0); });
+    kitForm(rp.querySelector('.fx-kit'), rp.querySelector('.fx-kit-ok'), rp.querySelector('.fx-kit-err'), function () { return 'Dry Eye Check result: ' + cur; });
+  }
+  /* booking page: the calendar opens once the reservation terms are accepted */
+  var agree = d.getElementById('fx-agree');
+  if (agree) {
+    var sync = function () { d.getElementById('fx-cal-lock').hidden = agree.checked; d.getElementById('fx-cal-ph').hidden = !agree.checked; };
+    agree.addEventListener('change', sync); sync();
   }
 
   /* variation 2: sticky bar once the hero quiz is off screen, hidden again at the final CTA */
